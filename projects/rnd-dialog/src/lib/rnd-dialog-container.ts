@@ -1,5 +1,6 @@
 import { CdkDialogContainer, Dialog, DialogRef } from '@angular/cdk/dialog';
 import { CdkPortalOutlet } from '@angular/cdk/portal';
+import { Directionality } from '@angular/cdk/bidi';
 import {
   AfterViewInit,
   ChangeDetectorRef,
@@ -9,7 +10,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { RndDialogConfigMap } from './rnd-dialog-config';
-import { getBoundaryRect, getElementSize } from './utils';
+import { getBoundaryRect, getElementSize, getPositionCoord } from './utils';
 
 type resizableHandleDir = 'n' | 'e' | 's' | 'w' | 'ne' | 'se' | 'sw' | 'nw';
 
@@ -41,6 +42,7 @@ export class RndDialogContainer extends CdkDialogContainer implements OnInit, Af
   private _dialog = inject(Dialog);
   private _dialogRef = inject(DialogRef);
   private _configMap = inject(RndDialogConfigMap);
+  private _directionality = inject(Directionality, { optional: true });
 
   get config() {
     return this._configMap.get(this._dialogRef.id);
@@ -109,9 +111,12 @@ export class RndDialogContainer extends CdkDialogContainer implements OnInit, Af
     this.w = this.overlayElement.offsetWidth || 400;
     this.h = this.overlayElement.offsetHeight || 400;
 
-    // Center the dialog
-    this.x = (window.innerWidth - this.w) / 2;
-    this.y = (window.innerHeight - this.h) / 2;
+    // Set dialog position from config or center it
+    const isRtl = this._directionality?.value === 'rtl';
+    const size = { width: this.w, height: this.h };
+    const { x, y } = getPositionCoord(this.config?.position, this.boundaryRect, size, isRtl);
+    this.x = x;
+    this.y = y;
 
     this._cdr.markForCheck();
 

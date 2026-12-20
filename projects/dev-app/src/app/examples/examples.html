@@ -1,4 +1,5 @@
-<button mat-button (click)="openDialog(dialogTpl)">Open</button>
+<button mat-button (click)="openDialog(dialogTpl)">Open Dialog</button>
+<button mat-button (click)="openRndDialog(dialogTpl2)">Open RndDialog</button>
 
 <ng-template #dialogTpl let-data let-dialogRef="dialogRef">
   <h2 mat-dialog-title>
@@ -34,3 +35,5 @@
 
   <button mat-button (click)="openRndDialog(dialogTpl2)">Open</button>
 </ng-template>
+
+<div class="boundary"></div>

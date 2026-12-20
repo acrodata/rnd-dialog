@@ -82,6 +82,33 @@ export class Settings {
         },
       },
     },
+    position: {
+      name: 'position',
+      type: 'inline',
+      description: 'string | HTMLElement | RndDialogPosition',
+      children: {
+        x: {
+          name: 'X',
+          type: 'select',
+          options: [
+            { label: 'start', value: 'start' },
+            { label: 'center', value: 'center' },
+            { label: 'end', value: 'end' },
+          ],
+          col: 50,
+        },
+        y: {
+          name: 'Y',
+          type: 'select',
+          options: [
+            { label: 'top', value: 'top' },
+            { label: 'center', value: 'center' },
+            { label: 'bottom', value: 'bottom' },
+          ],
+          col: 50,
+        },
+      },
+    },
   };
 
   model = this.data.config;

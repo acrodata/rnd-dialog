@@ -38,6 +38,8 @@ export class Examples {
   openRndDialog(tpl: TemplateRef<any>) {
     this.rndDialog.open(tpl, {
       hasBackdrop: false,
+      boundary: '.boundary',
+      position: '.boundary'
     });
   }
 }

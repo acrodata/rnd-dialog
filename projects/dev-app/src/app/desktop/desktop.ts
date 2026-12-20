@@ -32,7 +32,7 @@ export class Desktop implements OnInit {
   dialogConfig: RndDialogConfig<any, DialogRef> = {
     data: 'Hello, World!',
     width: '400px',
-    height: '450px',
+    height: '490px',
     minWidth: '20%',
     minHeight: '20%',
     maxWidth: '80vw',
@@ -41,6 +41,10 @@ export class Desktop implements OnInit {
     disableClose: false,
     boundary: {
       top: 24,
+    },
+    position: {
+      x: 'center',
+      y: 'center',
     },
   };
 

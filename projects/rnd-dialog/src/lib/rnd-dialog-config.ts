@@ -9,12 +9,21 @@ export interface RndDialogBoundaryRect {
   right?: number;
 }
 
+export type RndDialogHorizontalPos = number | 'start' | 'center' | 'end';
+export type RndDialogVerticalPos = number | 'top' | 'center' | 'bottom';
+
+export interface RndDialogPosition {
+  x?: RndDialogHorizontalPos;
+  y?: RndDialogVerticalPos;
+}
+
 export class RndDialogConfig<
   D = unknown,
   R = unknown,
   C extends BasePortalOutlet = BasePortalOutlet,
 > extends DialogConfig<D, R, C> {
   boundary?: string | HTMLElement | RndDialogBoundaryRect;
+  position?: string | HTMLElement | RndDialogPosition;
   zIndex?: number;
 }
 
