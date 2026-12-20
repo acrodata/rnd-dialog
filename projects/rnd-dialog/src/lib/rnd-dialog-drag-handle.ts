@@ -41,8 +41,13 @@ export class RndDialogDragHandle {
 
   x = this.containerInstance.x;
   y = this.containerInstance.y;
-  w = this.containerInstance.w;
-  h = this.containerInstance.h;
+
+  get w() {
+    return this.containerInstance.w;
+  }
+  get h() {
+    return this.containerInstance.h;
+  }
 
   pointerStartX = 0;
   pointerStartY = 0;
